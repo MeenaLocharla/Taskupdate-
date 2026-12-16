@@ -1,15 +1,19 @@
-# Render Blueprint for Daily Task Updates.
-# NOTE: Render's free web service plan has an EPHEMERAL filesystem — your
-# tasks and uploaded files are wiped on every redeploy/restart, and the free
-# service also spins down after 15 minutes idle (first request after that is slow).
-# A persistent disk (used below) requires a paid instance type (Starter or up).
-# If you want to try it free first, remove the `disk:` block and accept that
-# data won't survive a restart.
+# Render Blueprint for Daily Task Updates — FREE tier.
+# IMPORTANT TRADEOFFS of Render's free web service plan:
+#   - Ephemeral filesystem: your SQLite database (data/tasks.db) and uploaded
+#     files (uploads/) are NOT guaranteed to survive a redeploy, a crash
+#     restart, or Render moving your instance to another host. Expect to lose
+#     all tasks and files at some point without warning.
+#   - The service spins down after 15 minutes with no traffic, and the next
+#     request after that takes ~30-60s to wake it back up.
+# If you later want real persistence, switch `plan` to `starter` and add a
+# `disk:` block (see git history of this file, or ask for it back) — that's
+# a paid plan.
 services:
   - type: web
     name: daily-task-updates
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     envVars:
@@ -17,9 +21,3 @@ services:
         sync: false
       - key: SESSION_SECRET
         generateValue: true
-      - key: STORAGE_ROOT
-        value: /var/data
-    disk:
-      name: task-storage
-      mountPath: /var/data
-      sizeGB: 1

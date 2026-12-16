@@ -47,16 +47,20 @@ npm start
 
 Then open **http://localhost:3000**. Click "Sign in" (top right) and enter `ADMIN_PASSWORD` to get write access. Anyone else who opens the same URL without signing in sees the same data read-only.
 
-## Deploying to Render (live URL)
+## Deploying to Render (live URL, free tier)
 
-This repo includes `render.yaml` so Render can deploy it automatically:
+This repo includes `render.yaml` so Render can deploy it automatically on the **free** plan:
 
-1. Push this repo to GitHub.
-2. On [render.com](https://render.com), choose **New > Blueprint**, pick this repo. Render reads `render.yaml`.
-3. When prompted, set the `ADMIN_PASSWORD` environment variable (it's marked `sync: false` so Render asks you for it rather than storing it in the file).
-4. Render builds and starts the app, and gives you a public URL like `https://daily-task-updates.onrender.com`.
+1. Push this repo to GitHub (already done if you're reading this from the repo).
+2. On [render.com](https://render.com), sign in and connect your GitHub account.
+3. Choose **New > Blueprint**, pick this repo. Render reads `render.yaml`.
+4. When prompted, set the `ADMIN_PASSWORD` environment variable (it's marked `sync: false` so Render asks you for it rather than storing it in the file). Pick a real password, not the one in your local `.env`.
+5. Click **Apply/Create**. Render builds (`npm install`) and starts (`npm start`) it, then gives you a public URL like `https://daily-task-updates.onrender.com`.
 
-**Important — storage persistence**: `render.yaml` requests a paid "Starter" instance with a persistent disk mounted at `/var/data` (via the `STORAGE_ROOT` env var), because Render's **free** web service plan has an *ephemeral* filesystem — your SQLite database and uploaded files are wiped every time the service restarts or redeploys, and free services also spin down after 15 minutes of inactivity. If you want to try it free first, delete the `disk:` block from `render.yaml` (and the `plan: starter` line), but understand that tasks and files won't survive a restart under that plan.
+**Free-tier tradeoffs — read before relying on this:**
+- **Data is not guaranteed to persist.** Render's free web service plan has an *ephemeral* filesystem. Your SQLite database (`data/tasks.db`) and uploaded files (`uploads/`) can be wiped on a redeploy, a crash restart, or whenever Render moves your instance to different hardware. There's no schedule for this — it can happen anytime.
+- **The service sleeps after 15 minutes of no traffic**, and the first request after that takes roughly 30–60 seconds to wake it back up.
+- If you need real persistence, switch `plan: free` to `plan: starter` in `render.yaml` and add a persistent disk (ask and I'll add that block back) — that requires a paid instance.
 
 ## Sharing it with your manager
 
