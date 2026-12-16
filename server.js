@@ -11,8 +11,9 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'changeme';
 const SESSION_SECRET = process.env.SESSION_SECRET || 'daily-task-updates-dev-secret';
 
-const DATA_DIR = path.join(__dirname, 'data');
-const UPLOADS_DIR = path.join(__dirname, 'uploads');
+const STORAGE_ROOT = process.env.STORAGE_ROOT || __dirname;
+const DATA_DIR = path.join(STORAGE_ROOT, 'data');
+const UPLOADS_DIR = path.join(STORAGE_ROOT, 'uploads');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
