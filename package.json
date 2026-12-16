@@ -1,0 +1,20 @@
+{
+  "name": "daily-task-updates",
+  "version": "1.0.0",
+  "description": "Self-hosted daily task update tracker with admin login and read-only sharing.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "multer": "^2.0.0",
+    "nanoid": "^3.3.7"
+  }
+}
